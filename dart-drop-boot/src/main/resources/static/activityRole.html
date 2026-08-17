@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>活动规则</title>
+    <link rel="stylesheet" type="text/css" href="/css/common.css" />
+    <script type="text/javascript" src="/js/jquery.min.js"></script>
+    <style type="text/css">
+        .main{
+            /*max-width: 800px;*/
+            margin: 0 auto;
+        }
+        .main img{
+            width: 100%;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        img {
+            width: 100%;
+            height: auto;
+        }
+    </style>
+    <script type="text/javascript">
+        var width=$(window).width();
+        //        if(width>800) width=800;
+        $(".main").css("width",width+'px');
+    </script>
+</head>
+<body>
+<div class="main">
+    <div id="return" onclick="javascript :history.back(-1)">
+        <img src="./img/return.png" style="    width: 13pt;height: 32pt;position: absolute;top: 76pt;left: 25pt;"/>
+    </div>
+    <img src="./img/beijing.png">
+</div>
+
+</body>
+</html>

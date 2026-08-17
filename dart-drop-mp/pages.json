@@ -1,0 +1,171 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "镖滴速运"
+			}
+		}
+	    ,{
+            "path" : "pages/sender/sender",
+            "style" : {
+				"navigationBarTitleText": "发件信息"
+			}
+        }
+        ,{
+            "path" : "pages/addressee/addressee",
+            "style" : {
+				"navigationBarTitleText": "收件信息"
+			}
+        }
+        ,{
+            "path" : "pages/senderInfo/senderInfo",
+            "style" : {
+				"navigationBarTitleText": "发件信息"
+			}
+        }
+        ,{
+            "path" : "pages/addreInfo/addreInfo",
+            "style" : {
+				"navigationBarTitleText": "收件信息"
+			}
+        }
+        ,{
+            "path" : "pages/confirmOrder/confirmOrder",
+            "style" : {
+				"navigationBarTitleText": "确认订单"
+			}
+        }
+        ,{
+            "path" : "pages/confirmOrder/priceDetail/priceDetail",
+            "style" : {
+				"navigationBarTitleText": "价格明细"
+			}
+        }
+        ,{
+            "path" : "pages/confirmOrder/agreeConsig/agreeConsig",
+            "style" : {
+				"navigationBarTitleText": "托运服务协议"
+			}
+        }
+        
+        ,{
+            "path" : "pages/my/my",
+            "style" : {
+				"navigationBarTitleText": "镖滴速运"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/singleInfo",
+            "style" : {
+				"navigationBarTitleText": "个人资料"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/modifyName/modifyName",
+            "style" : {
+				"navigationBarTitleText": "修改名称"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/selectDriver/selectDriver",
+            "style" : {
+				"navigationBarTitleText": "搜索司机"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/myWallet/myWallet",
+            "style" : {
+				"navigationBarTitleText": "我的钱包"
+			}
+        }
+        ,{
+            "path" : "pages/confirmationOrder/confirmationOrder",
+            "style" : {
+				"navigationBarTitleText": "订单确认"
+			}
+        }
+        ,{
+            "path" : "pages/confirmationOrder/priceDetailk/priceDetailk",
+            "style" : {
+				"navigationBarTitleText": "价格明细"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/InvitePrizes/InvitePrizes",
+            "style" : {
+				"navigationBarTitleText": "邀请有奖"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/moreSet/moreSet",
+            "style" : {
+				"navigationBarTitleText": "更多设置"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/moreSet/userCode/userCode",
+            "style" : {
+				"navigationBarTitleText": "用户协议"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/moreSet/aboutSoft/aboutSoft",
+            "style" : {
+				"navigationBarTitleText": "关于软件"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/moreSet/serviceAgreement/serviceAgreement",
+            "style" : {
+				"navigationBarTitleText": "服务协议"
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/serviceCenter/serviceCenter",
+            "style" : {
+			}
+        }
+        ,{
+            "path" : "pages/singleInfo/serviceCenter/feedBack/feedBack",
+            "style" : {
+				"navigationBarTitleText": "意见反馈"
+			}
+        }
+        ,{
+            "path" : "pages/confirmationOrder/insuredPrice/insuredPrice",
+            "style" : {
+				"navigationBarTitleText": "物品保价"
+			}
+        }
+        ,{
+            "path" : "pages/confirmationOrder/remarks/remarks",
+            "style" : {
+				"navigationBarTitleText": "备注"
+			}
+        }
+        ,{
+            "path" : "pages/confirmationOrder/waitReceipt/waitReceipt",
+            "style" : {"navigationBarTitleText": "等待接镖"}
+        }
+        ,{
+            "path" : "pages/my/login/login",
+            "style" : {
+				
+			}
+        }
+        ,{
+            "path" : "pages/my/loginChoose/loginChoose",
+            "style" : {
+				"navigationBarTitleText": "登录"
+			}
+        }
+    ],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "镖滴速运",
+		"navigationBarBackgroundColor": "#fff",
+		"backgroundColor": "#F8F8F8"
+	}
+	
+}

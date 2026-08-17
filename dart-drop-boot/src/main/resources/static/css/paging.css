@@ -1,0 +1,48 @@
+.page_{
+    width: 460px;
+    margin: 30px 0 0 640px;
+    font-size: 14px;
+}
+.page_ div{
+    display: inline-block;
+    border: 1px solid #D0D0D0;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333333;
+    margin: 0 5px 0 5px ;
+}
+.page_ div:nth-child(5){
+    border: none;
+    margin: 0;
+    width: auto;
+}
+.page_ div:nth-child(6){
+    margin-right: 20px ;
+}
+.page_ div:nth-child(7){
+    margin-left: 20px;
+}
+.ok_btn{
+    width: 50px !important;
+    height: 30px !important;
+}
+.page_ input{
+    border: none;
+    width: 26px;
+    height: 26px;
+    position: relative;
+    top: 0px;
+    padding: 1px 5px 1px 5px;
+}
+.selected{
+    background-color: #597898 !important;
+    color: #FFFFFF !important;
+    border-color: #FFF8E9 !important;
+}
+.page_ div:hover{
+    border:1px solid #597898;
+}

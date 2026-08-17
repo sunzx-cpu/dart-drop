@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds" debug="false">
+	<!-- scan: 当此属性设置为true时，配置文件如果发生改变，将会被重新加载，默认值为true。 -->
+	<!-- scanPeriod: 设置监测配置文件是否有修改的时间间隔，如果没有给出时间单位，默认单位是毫秒。当scan为true时，此属性生效。默认的时间间隔为1分钟。 -->
+	<!-- debug: 当此属性设置为true时，将打印出logback内部日志信息，实时查看logback运行状态。默认值为false。 -->
+
+	<property name="log.path" value="/Users/sunzx/Documents/other-project/dartDrop/logs" />
+<!--	<property name="log.path" value="logs/ruoyi" />-->
+	<property name="log.pattern" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{20} - [%method,%line] - %msg%n" />
+	<!-- 子节点<property> ：用来定义变量值，它有两个属性name和value，通过<property>定义的值会被插入到logger上下文中，可以使“${}”来使用变量。 -->
+
+	<!-- 控制台输出 -->
+	<appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>${log.pattern}</pattern>
+		</encoder>
+	</appender>
+	
+	<!-- 系统日志输出 -->
+	<appender name="file_info" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${log.path}/dartDrop.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- 按天回滚 daily -->
+			<fileNamePattern>${log.path}/dartDrop.%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+			<!-- 日志最大的历史 100天 -->
+			<maxHistory>30</maxHistory>
+		</rollingPolicy>
+		<encoder>
+			<pattern>${log.pattern}</pattern>
+		</encoder>
+		<filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<level>INFO</level>
+			<onMatch>ACCEPT</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+	</appender>
+	
+	<!-- 子节点<appender>：负责写日志的组件，它有两个必要属性name和class。name指定appender名称，class指定appender的全限定名 -->
+	<!-- ConsoleAppender 把日志输出到控制台，有以下子节点：<encoder>：对日志进行格式化。<target>：字符串System.out(默认)或者System.err -->
+
+	<!-- FileAppender：把日志添加到文件，有以下子节点： <file>：被写入的文件名，可以是相对目录，也可以是绝对目录，如果上级目录不存在会自动创建，没有默认值。 
+		<append>：如果是 true，日志被追加到文件结尾，如果是 false，清空现存文件，默认是true。 <encoder>：对记录事件进行格式化。 
+		<prudent>：如果是 true，日志会被安全的写入文件，即使其他的FileAppender也在向此文件做写入操作，效率低，默认是 false。 -->
+
+	<!-- RollingFileAppender：滚动记录文件，先将日志记录到指定文件，当符合某个条件时，将日志记录到其他文件。有以下子节点： 
+		<append>：如果是 true，日志被追加到文件结尾，如果是 false，清空现存文件，默认是true。 <encoder>：对记录事件进行格式化。 
+		<prudent>：如果是 true，日志会被安全的写入文件，即使其他的FileAppender也在向此文件做写入操作，效率低，默认是 false。 
+		<rollingPolicy>:当发生滚动时，决定RollingFileAppender的行为，涉及文件移动和重命名。属性class定义具体的滚动策略类 -->
+
+	<!--<appender name="file_error" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${log.path}/out-error.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${log.path}/out-error.%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+			<maxHistory>30</maxHistory>&lt;!&ndash; 日志最大的历史 100天 &ndash;&gt;
+		</rollingPolicy>
+		
+		<encoder>
+		    <pattern>${log.pattern}</pattern>
+		</encoder>
+		
+		<filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<level>ERROR</level>
+			<onMatch>ACCEPT</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+	</appender>-->
+
+	<!-- 接口访问日志输出 ,toC-->
+<!--	<appender name="api-access" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${log.path}/business-access-access.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${log.path}/business-access-access.%d{yyyy-MM-dd}.log
+			</fileNamePattern>&lt;!&ndash; 按天回滚 daily &ndash;&gt;
+			<maxHistory>100</maxHistory>&lt;!&ndash; 日志最大的历史 100天 &ndash;&gt;
+		</rollingPolicy>
+		<encoder>
+		    <pattern>${log.pattern}</pattern>
+		</encoder>
+	</appender>-->
+
+	<logger name="com.utu.demo" level="info" /> <!-- 把com.utu.demo包目录info以上级别的日志传递给上一級 root处理 -->
+
+	<!-- 子节点<loger>：用来设置某一个包或具体的某一个类的日志打印级别、以及指定<appender>。<loger>仅有一个name属性，一个可选的level和一个可选的addtivity属性。 
+		可以包含零个或多个<appender-ref>元素，标识这个appender将会添加到这个loger。 name: 用来指定受此loger约束的某一个包或者具体的某一个类。 
+		level: 用来设置打印级别，大小写无关：TRACE, DEBUG, INFO, WARN, ERROR, ALL和OFF，还有一个特俗值INHERITED或者同义词NULL，代表强制执行上级的级别。 
+		如果未设置此属性，那么当前loger将会继承上级的级别。 -->
+
+	<!--系统操作日志 -->
+	<root level="info">
+		<appender-ref ref="console" />
+	</root>
+	
+	<root level="info">
+		<appender-ref ref="file_info" />
+<!--		<appender-ref ref="file_error" />-->
+	</root>
+	<!-- 子节点<root>:它也是<loger>元素，但是它是根loger,是所有<loger>的上级。只有一个level属性。 -->
+
+	<!--API访问日志 -->
+<!--	<logger name="api-access" level="info">-->
+<!--		<appender-ref ref="api-access" />-->
+<!--	</logger>-->
+</configuration> 

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+    <meta name="viewport"content="width=device-width, initial-scale=1.0"/>
+    <title>订单路线信息</title>
+    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=GRnkgCBwCQWnorB9iTuGfpDZA4XEkxfi"></script>
+    <style type="text/css">
+        body, html,#container {width: 100%;height: 100%;overflow: hidden;margin:0;font-family:"微软雅黑";}
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script type="text/javascript">
+
+    var url = location.search; //获取url中"?"符后的字串 ('?modFlag=business&role=1')
+    var theRequest = new Object();
+    if ( url.indexOf( "?" ) != -1 ) {
+        var str = url.substr( 1 ); //substr()方法返回从参数值开始到结束的字符串；
+        var strs = str.split( "&" );
+        for ( var i = 0; i < strs.length; i++ ) {
+            theRequest[ strs[ i ].split( "=" )[ 0 ] ] = ( strs[ i ].split( "=" )[ 1 ] );
+        }
+    }
+
+    var sendLongitude= getUrlParms("sendLongitude");
+    var sendLatitude= getUrlParms("sendLatitude");
+    var recipientLongitude= getUrlParms("recipientLongitude");
+    var recipientLatitude= getUrlParms("recipientLatitude");
+    var driverLongitude= getUrlParms("driverLongitude");
+    var driverLatitude= getUrlParms("driverLatitude");
+    var sign=new Boolean(getUrlParms("sign"));
+    console.log(sign)
+    var img = sign?"images/car1.png":"images/car2.png";
+
+    console.log(img)
+
+    var map = new BMap.Map("container");
+    map.centerAndZoom(new BMap.Point(116.404, 39.915), 13);
+    var driving = new BMap.DrivingRoute(map, {
+        renderOptions: {
+            map: map,
+            autoViewport: true
+        }
+    });
+    var start = new BMap.Point(sendLongitude,sendLatitude);
+    var end = new BMap.Point(recipientLongitude,recipientLatitude);
+    driving.search(start, end);
+    var point = new BMap.Point(driverLongitude,driverLatitude);
+           // 创建标注
+    addMarker(point,1);
+    function addMarker(point, index){  // 创建图标对象
+        var myIcon = new BMap.Icon(img, new BMap.Size(90, 90), {
+            // 指定定位位置。
+            // 当标注显示在地图上时，其所指向的地理位置距离图标左上
+            // 角各偏移10像素和25像素。您可以看到在本例中该位置即是
+            // 图标中央下端的尖角位置。
+            anchor: new BMap.Size(10, 25),
+            // 设置图片偏移。
+            // 当您需要从一幅较大的图片中截取某部分作为标注图标时，您
+            // 需要指定大图的偏移位置，此做法与css sprites技术类似。
+            //imageOffset: new BMap.Size(0, 0 - index * 25)   // 设置图片偏移
+        });
+        // 创建标注对象并添加到地图
+        var marker = new BMap.Marker(point, {icon: myIcon});
+        map.addOverlay(marker);
+    }
+
+    //获取地址栏参数，name:参数名称
+    function getUrlParms (name) {
+        let tstr = window.location.href;
+        let index = tstr.indexOf('?')
+        let str = tstr.substring(index + 1);
+        let arr = str.split('&');
+        let result = {};
+        for ( var i = 0; i < arr.length; i++ ) {
+            let a = arr[ i ].split('=');
+            result[a[0]] = a[1];
+        }
+        return result[name];
+    }
+
+</script>
+</body>
+</html>

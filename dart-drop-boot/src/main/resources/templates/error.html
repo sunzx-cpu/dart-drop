@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1.0" />
+    <title>管理系统</title>
+    <link rel="stylesheet" href="/css/login.css"/>
+    <link href="/css/style.css" rel='stylesheet' type='text/css' />
+    <script src="/js/common.js"></script>
+    <link rel="stylesheet" href="/css/bootstrap.css"/>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+
+</head>
+<body id="login">
+<div class="login-logo">
+    <h1><small>镖滴速运管理系统</small></h1>
+</div>
+<h2 class="form-heading">登录</h2>
+<div class="app-cam">
+
+    <input id="userName" type="text" class="text" name="name"  onblur="if (this.value == '') {this.value = '用户名';}"/>
+    <input id="pwd" type="password" name="password" onblur="if (this.value == '') {this.value = '请输入密码';}"/>
+    <div class="submit"><input type="submit" value="登录" id="dy"/></div>
+    <ul class="new">
+        <!--<li class="new_left"><p><a href="#">忘记密码?</a></p></li>
+        <li class="new_right"><p class="sign">现在?<a href="register.html">注册</a></p></li>
+        <div class="clearfix"></div> -->
+    </ul>
+
+</div>
+<script>
+
+    $("#dy").on("click",function (){
+        var userName = $("#userName").val();
+        var pwd = $("#pwd").val();
+        if(userName==''||userName==null){
+            alert("用户名不能为空！");
+            return false;
+        }
+        if(pwd==''||pwd==null){
+            alert("密码不能为空！");
+            return false;
+        }
+        $.ajax({
+            url:"/manageLogin",
+            data:{name:userName,password:pwd},
+            type:"post",
+            success:function (data) {
+                if(data.success){
+                    window.location="/manage/index";
+                }else{
+                    alert(data.msg);
+                    location.reload();
+                }
+
+            },
+            error:function () {
+
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

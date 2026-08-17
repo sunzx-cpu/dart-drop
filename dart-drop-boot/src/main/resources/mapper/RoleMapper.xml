@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.utu.demo.mapper.RoleMapper">
+  <resultMap id="BaseResultMap" type="com.utu.demo.model.Role">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="role_name" jdbcType="VARCHAR" property="roleName" />
+    <result column="role_level" jdbcType="INTEGER" property="roleLevel" />
+    <result column="role_sign" jdbcType="VARCHAR" property="roleSign" />
+    <result column="memo" jdbcType="VARCHAR" property="memo" />
+    <result column="create_date" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="modified_date" jdbcType="TIMESTAMP" property="modifiedDate" />
+  </resultMap>
+
+  <resultMap id="RoleVoMap" type="com.utu.demo.model.RoleVo" extends="BaseResultMap">
+    <result column="num" jdbcType="VARCHAR" property="num" />
+    <result column="account" jdbcType="VARCHAR" property="account" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, role_name, role_level, role_sign, memo, create_date, modified_date, is_del
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from role
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from role
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.utu.demo.model.Role">
+    insert into role (id, role_name, role_level, 
+      role_sign, memo, create_date, 
+      modified_date, is_del)
+    values (#{id,jdbcType=BIGINT}, #{roleName,jdbcType=VARCHAR}, #{roleLevel,jdbcType=INTEGER}, 
+      #{roleSign,jdbcType=VARCHAR}, #{memo,jdbcType=VARCHAR}, #{createDate,jdbcType=TIMESTAMP}, 
+      #{modifiedDate,jdbcType=TIMESTAMP}, #{isDel,jdbcType=BIT})
+  </insert>
+  <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id" parameterType="com.utu.demo.model.Role">
+    insert into role
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="roleName != null">
+        role_name,
+      </if>
+      <if test="roleLevel != null">
+        role_level,
+      </if>
+      <if test="roleSign != null">
+        role_sign,
+      </if>
+      <if test="memo != null">
+        memo,
+      </if>
+      <if test="createDate != null">
+        create_date,
+      </if>
+      <if test="modifiedDate != null">
+        modified_date,
+      </if>
+      <if test="isDel != null">
+        is_del,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="roleName != null">
+        #{roleName,jdbcType=VARCHAR},
+      </if>
+      <if test="roleLevel != null">
+        #{roleLevel,jdbcType=INTEGER},
+      </if>
+      <if test="roleSign != null">
+        #{roleSign,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modifiedDate != null">
+        #{modifiedDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isDel != null">
+        #{isDel,jdbcType=BIT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.utu.demo.model.Role">
+    update role
+    <set>
+      <if test="roleName != null">
+        role_name = #{roleName,jdbcType=VARCHAR},
+      </if>
+      <if test="roleLevel != null">
+        role_level = #{roleLevel,jdbcType=INTEGER},
+      </if>
+      <if test="roleSign != null">
+        role_sign = #{roleSign,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        memo = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        create_date = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modifiedDate != null">
+        modified_date = #{modifiedDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isDel != null">
+        is_del = #{isDel,jdbcType=BIT},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.utu.demo.model.Role">
+    update role
+    set role_name = #{roleName,jdbcType=VARCHAR},
+      role_level = #{roleLevel,jdbcType=INTEGER},
+      role_sign = #{roleSign,jdbcType=VARCHAR},
+      memo = #{memo,jdbcType=VARCHAR},
+      create_date = #{createDate,jdbcType=TIMESTAMP},
+      modified_date = #{modifiedDate,jdbcType=TIMESTAMP},
+      is_del = #{isDel,jdbcType=BIT}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <!--查询所有角色信息-->
+  <select id="selectAllRole" resultMap="RoleVoMap">
+    select r.id,r.role_name,r.role_sign,r.memo,IF(count(a.account)=0,'',count(a.account)) as num,IFNULL(group_concat(a.account),'') as account
+    from role r
+    LEFT JOIN account a ON r.id = a.role_id
+    where r.is_del = 0
+    GROUP BY r.id
+    ORDER BY r.id DESC
+  </select>
+
+  <!--通过角色id查询账号-->
+  <select id="selectAccountById" resultMap="RoleVoMap">
+    select IF(count(a.admin_name)=0,'',count(a.admin_name)) as num,IFNULL(group_concat(a.admin_name),'') as account
+    from role r
+    LEFT JOIN administrator a ON r.id = a.role_id
+    where r.id = #{id} GROUP BY r.id
+  </select>
+
+  <!-- 通过用户关联roleId 查询用户 拥有的角色信息 -->
+  <select id="selectRoleByRoleId" resultMap="BaseResultMap" parameterType="java.lang.Long">
+    SELECT r.id,r.role_name,r.role_level,r.role_sign,r.memo,r.create_date,r.is_del
+    FROM role r
+    WHERE r.id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="findRoleAll" resultMap="BaseResultMap">
+    select id,role_name from role where ISNULL(role_sign) AND is_del = 0
+  </select>
+
+  <select id="findRoleById" resultType="java.util.Map">
+    select role_name,role_sign,memo from role where id = #{id}
+  </select>
+</mapper>

@@ -1,0 +1,133 @@
+server:
+  port: 80
+
+version: 1.5.7 #App版本号
+deductMoney: 0.05 #取消订单扣款金额 元
+cancelTime: 5 #取消时间 分钟
+distance: 500 #签到范围 米
+ratio: 0.85 #计算费用倍率
+preferential: 0.10 #VIP优惠
+premium: 5 #夜间加价费用 元
+
+
+aliyunsms:
+  product: Dysmsapi #短信API产品名称（短信产品名固定，无需修改）
+  domain: dysmsapi.aliyuncs.com #短信API产品域名（接口地址固定，无需修改）
+  accessKeyId:  #你的accessKeyId
+  accessKeySecret:  #你的accessKeySecret
+
+weixinpay:
+  appid: wxc0e4df146545d74e
+  mchid: 1516758201
+  key: 4he30PB6plg3QnYQKkthreSPSdzQuBEw
+  certpath: /usr/apiclient_cert.p12
+  notifyUrl: http://120.79.12.179/wxpay/wx_pay_result
+
+
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://120.79.12.179:3306/db?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+#   url: jdbc:mysql://120.79.12.179/test2
+    username: db_user
+    password: biaodi123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  thymeleaf:
+    mode: HTML5
+    encoding: UTF-8
+    profiles: classpath:/
+  mvc:
+    view:
+      prefix: /templates/
+      suffix: .html
+  servlet:
+    multipart:
+      maxFileSize: 20MB
+      maxRequestSize: 20MB
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.utu.demo.model
+  config-location: classpath:mybatis-config.xml
+
+
+
+
+
+#  profiles:
+#    active: prod
+---
+
+server:
+  port: 80
+
+version: 1.5.8 #App版本号
+deductMoney: 0.05 #取消订单扣款金额 元
+cancelTime: 5 #取消时间 分钟
+distance: 500 #签到范围 米
+ratio: 0.85 #计算费用倍率
+preferential: 0.10 #VIP优惠
+premium: 5 #夜间加价费用 元
+
+aliyunsms:
+  product: Dysmsapi #短信API产品名称（短信产品名固定，无需修改）
+  domain: dysmsapi.aliyuncs.com #短信 #短信API产品域名（接口地址固定，无需修改）
+  accessKeyId:  #你的accessKeyId
+  accessKeySecret:  #你的accessKeySecret
+
+weixinpay:
+  appid: wxc0e4df146545d74e
+  mchid: 1516758201
+  key: 4he30PB6plg3QnYQKkthreSPSdzQuBEw
+  certpath: /usr/apiclient_cert.p12
+  notifyUrl: http://120.79.12.179/wxpay/wx_pay_result
+
+
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://120.79.12.179:3306/db?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai #jdbc:mysql://192.168.5.113:3306/dbgirl
+    username: db_user #root
+    password: biaodi123 #123456
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  thymeleaf:
+    profiles: classpath:/templates
+    suffix: .html
+    mode: HTML5
+    encoding: UTF-8
+  servlet:
+    multipart:
+      maxFileSize: 20MB
+      maxRequestSize: 20MB
+  profiles: prod
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+
+
+
+
+
+
+
+
+
+
+
+

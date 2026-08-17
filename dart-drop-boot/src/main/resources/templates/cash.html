@@ -1,0 +1,616 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<html lang="ch" style="width: 85%">
+<head>
+    <meta charset="UTF-8">
+    <!doctype html>
+    <html lang="ch">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="description" content="左右结构项目，属于大人员的社交工具">
+        <meta name="keywords" content="左右结构项目 社交 占座 ">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="viewport"content="width=device-width, initial-scale=1.0"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <title>提现管理</title>
+        <script src="/js/jquery.min.js"></script>
+        <script src="/js/bootstrap.min.js"></script>
+        <script src="/js/common.js"></script>
+        <script src="/js/ajaxfileupload.js"></script>
+        <script>
+            $(function() {
+                $(".meun-item").click(function() {
+                    $(".meun-item").removeClass("meun-item-active");
+                    $(this).addClass("meun-item-active");
+                    var itmeObj = $(".meun-item").find("img");
+                    itmeObj.each(function() {
+                        var items = $(this).attr("src");
+                        items = items.replace("_grey.png", ".png");
+                        items = items.replace(".png", "_grey.png")
+                        $(this).attr("src", items);
+                    });
+                    var attrObj = $(this).find("img").attr("src");
+                    ;
+                    attrObj = attrObj.replace("_grey.png", ".png");
+                    $(this).find("img").attr("src", attrObj);
+                });
+                $("#topAD").click(function() {
+                    $("#topA").toggleClass(" glyphicon-triangle-right");
+                    $("#topA").toggleClass(" glyphicon-triangle-bottom");
+                });
+                $("#topBD").click(function() {
+                    $("#topB").toggleClass(" glyphicon-triangle-right");
+                    $("#topB").toggleClass(" glyphicon-triangle-bottom");
+                });
+                $("#topCD").click(function() {
+                    $("#topC").toggleClass(" glyphicon-triangle-right");
+                    $("#topC").toggleClass(" glyphicon-triangle-bottom");
+                });
+                $(".toggle-btn").click(function() {
+                    $("#leftMeun").toggleClass("show");
+                    $("#rightContent").toggleClass("pd0px");
+                })
+            })
+        </script>
+        <!--[if lt IE 9]>
+        <script src="/js/html5shiv.min.js"></script>
+        <script src="/js/respond.min.js"></script>
+        <![endif]-->
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="/css/common.css" />
+        <link rel="stylesheet" type="text/css" href="/css/slide.css" />
+        <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
+        <link rel="stylesheet" type="text/css" href="/css/flat-ui.min.css" />
+        <link rel="stylesheet" type="text/css" href="/css/jquery.nouislider.css">
+        <script type="text/javascript" src="../js/cash.js"></script>
+    </head>
+
+<body>
+<!-- 左侧菜单栏目块 -->
+<div class="leftMeun" id="leftMeun" style="height: 1300px;">
+    <div id="logoDiv">
+        <p id="logoP"><img id="logo" alt="镖滴速运" src="/images/logo4.png"><span>镖滴速运</span></p>
+    </div>
+    <div id="personInfor">
+        <p style="margin-top: 10px;"><img data-toggle="modal" data-target="#updateHeadPic" th:src="@{https://biaodi.oss-cn-beijing.aliyuncs.com/image/bdsy/{filename}(filename=${adminInfo.headPic})}" style="margin-left: 48px;border-radius: 50%;width: 60px;height: 60px;"></p>
+        <p id="userName" style="margin-left: -20px;text-align: center;margin-top: -7px;" th:text="${adminInfo.realName}"></p>
+        <input id="uName"  th:value="${adminInfo.adminName}" style="display: none">
+        <p style="margin-bottom: 0px;">
+            <a data-toggle="modal" data-target="#exit">退出登录</a>
+        </p>
+        <!--退出登录警告窗口-->
+        <div class="modal fade" id="exit" role="dialog" aria-labelledby="gridSystemModalLabel">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">提示</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid">
+                            确定要退出登录吗？
+                        </div>
+                    </div>
+                    <div class="form-group" style="display: none">
+                        <div class="col-xs-8">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-xs btn-white" data-dismiss="modal">取 消</button>
+                        <button type="button" class="btn  btn-xs btn-danger qdtcdl">确定</button>
+                    </div>
+                </div>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+        <!--修改图像窗口-->
+        <div class="mainpage_dialog header_dialog modal fade"  id="updateHeadPic" role="dialog" aria-labelledby="gridSystemModalLabel">
+            <div class="mainpage_dialog_body">
+                <div class="input_"><span>选择文件:</span><input class="input_ele up_file" id="usr_header_up"  name="usr_header" type="file" style="margin-left: 90px; margin-top: -36px;"></div>
+                <img class="img_prev" src="" style="margin-top:40px;">
+                <div class="btn_box">
+                    <div class="btn_ cancel_btn" data-dismiss="modal">取&nbsp;&nbsp;&nbsp;&nbsp;消</div>
+                    <div class="btn_ o_btn">确&nbsp;&nbsp;&nbsp;&nbsp;定</div>
+                </div>
+            </div>
+        </div>
+        <!-- /.modal -->
+
+    </div>
+    <div class="meun-item" id="fristP" href="#fristPage" aria-controls="fristPage" role="tab" data-toggle="tab"><img src="/images/icon_user_grey.png">后台首页</div>
+    <div class="meun-item" id="xgmm" href="#chan" aria-controls="chan" role="tab" data-toggle="tab"><img src="/images/icon_change_grey.png">修改密码</div>
+    <shiro:hasPermission name="account:manage">
+        <div class="meun-title">账号管理</div>
+        <shiro:hasPermission name="role:list">
+            <div class="meun-item" id="jiaose" href="#role" aria-controls="user" role="tab" data-toggle="tab"><img src="/images/icon_chara.png">角色设置</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="account:list">
+            <div class="meun-item" id="yhglxx" href="#user" aria-controls="user" role="tab" data-toggle="tab"><img src="/images/icon_chara.png">管理员管理</div>
+        </shiro:hasPermission>
+    </shiro:hasPermission>
+    <shiro:hasPermission name="charging:manage">
+        <div class="meun-title">计费管理</div>
+        <shiro:hasPermission name="specialCar:charging">
+            <div class="meun-item" id="jfsz" href="#jifei" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">专车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="smallVan:charging">
+            <div class="meun-item" id="xmbc" href="#jifei2" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">小面包车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="mediumVan:charging">
+            <div class="meun-item" id="zmbc" href="#jifei3" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">中面包车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="smallTruck:charging">
+            <div class="meun-item" id="xhc" href="#jifei4" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">小货车车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="mediumTruck:charging">
+            <div class="meun-item" id="zhc" href="#jifei5" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">中货车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="bigTruck:charging">
+            <div class="meun-item" id="dhc" href="#jifei6" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">大货车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="largeVan:charging">
+            <div class="meun-item" id="dmbc" href="#jifei7" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">大面包车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="fastCar:charging">
+            <div class="meun-item" id="kc" href="#jifei8" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">快车计费</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="freeCar:charging">
+            <div class="meun-item" id="sfc" href="#jifei9" aria-controls="jifei" role="tab" data-toggle="tab"><img src="/images/icon_source_grey.png">顺风车计费</div>
+        </shiro:hasPermission>
+    </shiro:hasPermission>
+    <shiro:hasPermission name="user:manage">
+        <div class="meun-title">用户管理</div>
+        <shiro:hasPermission name="user:info">
+            <div class="meun-item" id="yhglcd" href="#scho" aria-controls="scho" role="tab" data-toggle="tab"><img src="/images/icon_card_grey.png">用户信息</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="user:evaluate">
+            <div class="meun-item" id="yhpj" href="#scho" aria-controls="scho" role="tab" data-toggle="tab"><img src="/images/push.png">用户评价</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="driver:auth">
+            <div class="meun-item" id="sjrz" href="#sjrz" aria-controls="scho" role="tab" data-toggle="tab"><img src="/images/icon_house_grey.png">司机认证</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="vip:auth">
+            <div class="meun-item" id="viprz" href="#viprz" aria-controls="scho" role="tab" data-toggle="tab"><img src="/images/vip.png">VIP认证</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="user:push">
+            <div class="meun-item" id="yhts" href="#yhts" aria-controls="scho" role="tab" data-toggle="tab"><img src="/images/push.png">用户推送</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="veteran:auth">
+            <div class="meun-item" id="lbrz" href="#lbrz" aria-controls="scho" role="tab" data-toggle="tab"><img style="width: 26.66px;" src="/images/soldier.png">退伍军人认证</div>
+        </shiro:hasPermission>
+    </shiro:hasPermission>
+    <shiro:hasPermission name="order:manage">
+        <div class="meun-title">订单管理</div>
+        <shiro:hasPermission name="order:info">
+            <div class="meun-item" id="ddxxcd" href="#regu" aria-controls="regu" role="tab" data-toggle="tab"><img src="/images/icon_rule_grey.png">订单信息</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="order:cash">
+            <div class="meun-item" id="txdd" href="#regu" aria-controls="regu" role="tab" data-toggle="tab"><img src="/images/txgl.png">提现订单</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="order:invoice">
+            <div class="meun-item" id="fpdd" href="#regu" aria-controls="regu" role="tab" data-toggle="tab"><img src="/images/fpgl.png">发票订单</div>
+        </shiro:hasPermission>
+        <shiro:hasPermission name="open:city">
+            <div class="meun-item" id="ktcs" href="#regu" aria-controls="regu" role="tab" data-toggle="tab"><img src="/images/fpgl.png">开通城市</div>
+        </shiro:hasPermission>
+    </shiro:hasPermission>
+    <shiro:hasPermission name="complaint:manage">
+        <div class="meun-title">投诉管理</div>
+        <shiro:hasPermission name="complaint:proposal">
+            <div class="meun-item" id="tsglxq" href="#sitt" aria-controls="sitt" role="tab" data-toggle="tab"><img src="/images/icon_char_grey.png">投诉建议</div>
+        </shiro:hasPermission>
+    </shiro:hasPermission>
+</div>
+<div role="tabpanel" class="tab-pane" id="stud">
+    <div class="check-div form-inline" style="padding-left: 200px;line-height:40px;height: 40px;">
+        <div class="col-xs-5" style="width: 28%;height: 2.5rem">
+            <!--<input type="text" class=" form-control input-sm" placeholder="输入文字搜索" style="	!height: 40px!important;">-->
+            <shiro:hasPermission name="orderCash:all">
+            <button id='all'class="btn btn-white btn-xs "onclick="changeTab(this.id)">全部提现 </button>
+            </shiro:hasPermission>
+            <shiro:hasPermission name="oStay:cash">
+            <button id='waiting'class="btn btn-white btn-xs "onclick="changeTab(this.id)">待确认 </button>
+            </shiro:hasPermission>
+            <shiro:hasPermission name="oPass:cash">
+            <button id='true'class="btn btn-white btn-xs "onclick="changeTab(this.id)">已通过 </button>
+            </shiro:hasPermission>
+            <shiro:hasPermission name="oNotPass:cash">
+            <button id="false"class="btn btn-white btn-xs "onclick="changeTab(this.id)">未通过 </button>
+            </shiro:hasPermission>
+        </div>
+        <div style="display: none" id="cashState" th:text="${cashState}"></div>
+        <!--<div class="col-xs-4 col-lg-4  col-md-5" style="padding-right: 40px;text-align: right;float: right;">-->
+        <!--<label for="daoru">导入人员信息表:&nbsp;</label>-->
+        <!--<button class="btn btn-white btn-xs " id="daoru">选取文件 </button>-->
+        <!--<button class="btn btn-white btn-xs ">导入 </button>-->
+        <!--</div>-->
+
+    </div>
+    <div class="data-div" style="padding-left: 216px;width: 115%">
+        <div class="row tableHeader">
+            <div class="col-xs-2 w-hidden" style="width: 5%">
+                编号
+            </div>
+            <!--<div class="col-xs-2 "style="width: 8%">-->
+                <!--用户昵称-->
+            <!--</div>-->
+            <div class="col-xs-2 w-hidden"style="width: 8%">
+                支付方式
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 10%">
+                银行名称
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 11%">
+                银行卡号/支付宝号
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 12%">
+                银行卡真实姓名/支付宝昵称
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 10%">
+                提现金额
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 10%">
+                申请时间
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 10%">
+                申请人
+            </div>
+            <div class="col-xs-2 w-hidden"style="width: 8%">
+                认证状态
+            </div>
+
+            <div class="col-xs-2 w-hidden"style="width: 8%">
+                操作
+            </div>
+        </div>
+        <div th:each="cash,cashStatus : ${cashs}" class="tablebody" >
+
+            <div class="row" style="margin-top: -20px;">
+                <div class="col-xs-2 w-hidden"th:text="${cash.realName}"style="width: 5%;display: none">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${#dates.format(cash.lastDate,'yyyy-MM-dd HH:mm:ss')}"style="width: 5%;display: none">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${cashStatus.count}"style="width: 5%">
+                </div>
+                <!--<div class="col-xs-2"th:text="${cash.user.nickName}"style="width: 8%;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">-->
+                <!--</div>-->
+                <div class="col-xs-2 w-hidden"th:text="${cash.accountWay}"style="width: 8%">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${cash.bank}"style="width: 10%;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${cash.cardNumber}"style="width: 11%">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${cash.aliNickname}"style="width: 12%;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${cash.value}"style="width: 8%">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${#dates.format(cash.createDate,'yyyy-MM-dd HH:mm:ss')}"style="width: 12%">
+                </div>
+                <div class="col-xs-2 w-hidden"th:text="${cash.user.userId}"style="width: 10%">
+                </div>
+                <!--<div class="col-xs-2"th:text="${#dates.format(cash.lastDate, 'yyyy-MM-dd HH:mm:ss')}"style="width: 10%">-->
+                    <!--2018.08.21-->
+                <!--</div>-->
+                <!--<div class="col-xs-2"th:text="${vipUser.idCard}"style="width: 11.1%">-->
+                <!--821502198455754848-->
+                <!--</div>-->
+                <!--<div class="col-xs-2"th:text="${vipUser.carNum}"style="width: 11.1%">-->
+
+
+
+
+
+                <!--浙A88888-->
+                <!--</div>-->
+                <div class="col-xs-2 w-hidden"th:if="${cash.cashState==0}"style="width: 8%">
+                    待审核
+                </div>
+                <div class="col-xs-2 w-hidden"th:if="${cash.cashState==1}"style="width: 8%">
+                    已通过
+                </div>
+                <div class="col-xs-2 w-hidden"th:if="${cash.cashState==2}"style="width: 8%">
+                    已驳回
+                </div>
+                <div class="col-xs-2 w-hidden"style="width: 8%">
+                    <shiro:hasPermission name="order:see">
+                        <button id="oQuery" th:value="${cash.cashId}"onclick="showMessage(this)"class="btn btn-success btn-xs" data-toggle="modal" data-target="#reviseUser">查看</button>
+                    </shiro:hasPermission>
+                    <shiro:hasPermission name="order:audit">
+                        <button id="oAudit" th:value="${cash.cashId}" onclick="changeMessage(this)"class="btn btn-danger btn-xs" data-toggle="modal" data-target="#operation">审核</button>
+                    </shiro:hasPermission>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--页码块-->
+    <footer class="footer">
+        <div id="page" style="display: none" th:text="${page}"></div>
+        <ul class="pagination">
+            <li>
+
+                <select onchange="optionChange(this.options[this.options.selectedIndex].value)">
+                    <option
+                            th:each="pageNum : ${pageNums}"
+                            th:value="${pageNum}"
+                            th:text="${pageNum}"
+                            th:selected="${page eq pageNum}">
+                    </option>
+                </select>
+                页
+            </li>
+            <li id="count" class="gray" th:text="${count}">
+                共20页
+            </li>
+            <li>
+                <i class="glyphicon glyphicon-menu-left" onclick="pageLeft()">
+                </i>
+            </li>
+            <li>
+                <i class="glyphicon glyphicon-menu-right" onclick="pageRight()">
+                </i>
+            </li>
+        </ul>
+    </footer>
+
+    <div class="modal fade" id="reviseUser" role="dialog" aria-labelledby="gridSystemModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="width: 550px">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="gridSystemModalLabel">查看提现详情</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <form class="form-horizontal">
+                            <!--<div class="form-group">-->
+                                <!--<label for="sName" class="col-xs-3 control-label">编号：</label>-->
+                                <!--<div class="col-xs-8 " id="cashId"></div>-->
+                            <!--</div>-->
+                            <!--<div class="form-group">-->
+                                <!--<label for="sKnot" class="col-xs-3 control-label">头像：</label>-->
+                                <!--<img class="col-xs-8"id="userPortrait" style="width: 200px">-->
+                            <!--</div>-->
+
+                            <div class="form-group">
+                                <label for="sOrd" class="col-xs-3 control-label">提现人id：</label>
+                                <div class="col-xs-8" id="nickName"></div>
+                            </div>
+                            <!--<div class="form-group">-->
+                                <!--<label for="sKnot" class="col-xs-3 control-label">性别：</label>-->
+                                <!--<div class="col-xs-8"id="sex">dsadsadsa</div>-->
+                            <!--</div>-->
+                            <!--<div class="form-group">-->
+                                <!--<label for="sKnot" class="col-xs-3 control-label">手机号：</label>-->
+                                <!--<div class="col-xs-8"id="userPhone">sdadds</div>-->
+                            <!--</div>-->
+                            <div class="form-group">
+                                <label for="sKnot" class="col-xs-3 control-label">提现方式：</label>
+                                <div class="col-xs-8"id="accountWay"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sKnot" class="col-xs-3 control-label" id="cardNumOrZhifubao">卡号/支付宝号：</label>
+                                <div class="col-xs-8"id="cardNumber"></div>
+                            </div>
+                            <div class="form-group"id="zhifubaoNickName">
+                                <label for="sKnot" class="col-xs-3 control-label" >支付宝昵称：</label>
+                                <div class="col-xs-8"id="aliNickName"></div>
+                            </div>
+                            <div class="form-group"id="bankCardRealname">
+                                <label for="sKnot" class="col-xs-3 control-label" >银行卡真实姓名：</label>
+                                <div class="col-xs-8"id="realName"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sKnot" class="col-xs-3 control-label">提现金额：</label>
+                                <div class="col-xs-8"id="value"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sKnot" class="col-xs-3 control-label">提现状态：</label>
+                                <div class="col-xs-8"id="cashStats"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sKnot" class="col-xs-3 control-label">申请时间：</label>
+                                <div class="col-xs-8"id="createDate"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sKnot" class="col-xs-3 control-label">审核时间：</label>
+                                <div class="col-xs-8"id="lastDate"></div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-xs btn-white" data-dismiss="modal">确定</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+    <div class="modal fade" id="operation" role="dialog" aria-labelledby="gridSystemModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content"style="width: 550px">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" >提现审核</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <form class="form-horizontal">
+                            <div class="form-group">
+                                <label for="sName" class="col-xs-3 control-label">用户id：</label>
+                                <div class="col-xs-8 " style="width: 250px;" id="forwardName"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sLink" class="col-xs-3 control-label">提现金额：</label>
+                                <div class="col-xs-8 "style="width: 250px;"id="forwardValue"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sOrd" class="col-xs-3 control-label">提现日期：</label>
+                                <div class="col-xs-8" style="width: 250px;" id="forwardDate"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sName" style="display: none" class="col-xs-3 control-label">cashId：</label>
+                                <div id="cid" style="display: none"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="aggree()" class="btn btn-xs btn-white" data-dismiss="modal">通过</button>
+                    <button type="button" onclick="disaggree()" style="background-color: red" class="btn btn-xs btn-red" data-dismiss="modal">驳回</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+</div>
+
+<script>
+    /* 页面跳转 star*/
+    $("#sjrz").click(function () {
+        var name = $("#uName").val();
+        window.location="/driver?name="+name;
+    })
+    $("#lbrz").click(function () {
+        var name = $("#uName").val();
+        window.location="/soldier?name="+name;
+    })
+    $("#fpdd").click(function () {
+        var name = $("#uName").val();
+        window.location="/invoice?name="+name;
+    })
+    $("#ktcs").click(function () {
+        var name = $("#uName").val();
+        window.location="/city?name="+name;
+    })
+    $("#viprz").click(function () {
+        var name = $("#uName").val();
+        window.location="/vip?name="+name;
+    })
+    $("#yhpj").click(function () {
+        var name = $("#uName").val();
+        window.location="/evaluate?name="+name;
+    })
+    /* 页面跳转 end*/
+    $("#jiaose").click(function () {
+        window.location="/manage/index?flag=jiaose";
+    })
+    $("#yhglxx").click(function () {
+        window.location="/manage/index?flag=yhglxx";
+    })
+    $("#xgmm").click(function () {
+        window.location="/manage/index?flag=xgmm";
+    })
+    $("#jfsz").click(function () {
+        window.location="/manage/index?flag=jfsz";
+    })
+    $("#xmbc").click(function () {
+        window.location="/manage/index?flag=xmbc";
+    })
+    $("#zmbc").click(function () {
+        window.location="/manage/index?flag=zmbc";
+    })
+    $("#xhc").click(function () {
+        window.location="/manage/index?flag=xhc";
+    })
+    $("#zhc").click(function () {
+        window.location="/manage/index?flag=zhc";
+    })
+    $("#yhglcd").click(function () {
+        window.location="/manage/index?flag=yhglcd";
+    })
+    $("#ddxxcd").click(function () {
+        window.location="/manage/index?flag=ddxxcd";
+    })
+    $("#tsglxq").click(function () {
+        window.location="/manage/index?flag=tsglxq";
+    })
+    $("#dhc").click(function () {
+        window.location="/manage/index?flag=dhc";
+    })
+    $("#yhts").click(function () {
+        window.location="/manage/push";
+    })
+    $("#dmbc").click(function () {
+        window.location="/manage/index?flag=dmbc";
+    })
+    $("#kc").click(function () {
+        window.location="/manage/index?flag=kc";
+    })
+    $("#sfc").click(function () {
+        window.location="/manage/index?flag=sfc";
+    })
+    /* 修改头像 star*/
+    $("#change_header").click(function () {
+        $("#usr_header_up").val("");
+        $(".img_prev").attr("src","");
+        $(".header_dialog").show();
+    });
+    /*上传图片的预览功能*/
+    $(".header_dialog .up_file").change(imgPrive);
+    /**
+     * 上传头像提交按钮
+     */
+    $(".header_dialog .o_btn").click(function () {
+        var temp=$("#usr_header_up").val();
+        if(!temp){
+            alert("请选择要上传的图片");
+            return;
+        }
+        $.ajaxFileUpload({
+            url:"/manage/setUserPortrait",
+            fileElementId:"usr_header_up",
+            dataType:"json",
+            type:"post",
+            success:function (data) {
+                if(data.success && data.data){
+                    $("#change_header").attr("src","https://biaodi.oss-cn-beijing.aliyuncs.com/image/bdsy/"+data.data.imgPath);
+                    $(".header_dialog").hide();
+                    location.reload();
+                }else{
+                    alert(data.msg);
+                }
+            },
+            error:function () {
+                alert("服务器连接失败");
+            }
+        })
+    });
+    /*修改头像取消*/
+    $(".cancel_btn").click(function () {
+        $(this).parents(".mainpage_dialog").hide();
+    });
+    /* 修改头像 end*/
+
+    /* 退出按键 star*/
+    $(".qdtcdl").click(function () {
+        $.ajax({
+            url:"/manage/logout",
+            type:"post",
+            success:function (data) {
+                if(data.code == 0){
+                    window.location="/login";
+                }else{
+                    layer.msg("系统退出失败");
+                }
+            },
+            error:function () {
+                layer.msg("服务器连接失败");
+            }
+        });
+    });
+</script>
+</body>
+</html>
